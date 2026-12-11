@@ -1,0 +1,16 @@
+name: oursour
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${OURSOUR_MYSQL_ROOT_PASSWORD:?Define la contraseña root en .env}
+      MYSQL_DATABASE: oursour_usuarios
+      MYSQL_USER: oursour
+      MYSQL_PASSWORD: ${OURSOUR_MYSQL_PASSWORD:?Define la contraseña de la app en .env}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./mysql/01-bases.sql:/docker-entrypoint-initdb.d/01-bases.sql:ro
+volumes:
+  mysql-data:

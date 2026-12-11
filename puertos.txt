@@ -1,0 +1,6 @@
+java 21
+
+api-gateway	8080	Recibir solicitudes, validar acceso y dirigirlas.
+ms-usuarios	8081	Gestionar usuarios y autenticación.
+ms-recetas	8082	Gestionar recetas e ingredientes.
+ms-comercial	8083	Gestionar las operaciones comerciales.
